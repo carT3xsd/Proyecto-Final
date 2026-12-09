@@ -1,0 +1,205 @@
+﻿/*
+ * Creado por SharpDevelop.
+ * Usuario: lopza
+ * Fecha: 08/12/2026
+ * Hora: 05:39 p. m.
+ * 
+ * Para cambiar esta plantilla use Herramientas | Opciones | Codificación | Editar Encabezados Estándar
+ */
+using System;
+using System.Data;
+using System.Data.OleDb;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Programa_Final
+{
+	/// <summary>
+	/// Description of frmGestionar.
+	/// </summary>
+	public partial class frmGestionar : Form
+	{
+		// Nombre exacto de mi base de datos en bin\Debug
+	    private string cadenaConexion=@"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + Application.StartupPath + @"\Usuarios.mdb;";
+		public frmGestionar()
+		{
+			InitializeComponent();
+			this.Load += FrmGestionarLoad;
+		}
+		
+		void FrmGestionarLoad(object sender, EventArgs e)
+		{
+			CargarDatos();
+		}
+
+		// Mostrar todos los registros en el DataGridView
+		private void CargarDatos()
+		{
+			string rutaArchivo = Application.StartupPath + @"\Usuarios.mdb;";
+			
+//			if (!System.IO.File.Exists(rutaArchivo))
+//			{
+//				MessageBox.Show("El programa busca el archivo aquí, pero NO está:\n\n" + rutaArchivo, "Falta el archivo");
+//				return;
+//			}
+
+			try
+			{
+				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+				{
+					string consulta = "SELECT * FROM Usuarios";
+					OleDbDataAdapter adaptador = new OleDbDataAdapter(consulta, conexion);
+					DataTable tabla = new DataTable();
+					adaptador.Fill(tabla);
+					
+					dgvDatos.Visible = true;
+					dgvDatos.AutoGenerateColumns = true;
+					dgvDatos.DataSource = null;
+					dgvDatos.DataSource = tabla;
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error al cargar datos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		}
+		
+		void BtnGuardarClick(object sender, EventArgs e)
+		{
+			if (string.IsNullOrWhiteSpace(txtUsuario.Text) || string.IsNullOrWhiteSpace(txtContraseña.Text))
+			{
+				MessageBox.Show("Por favor, llena los campos Usuario y Contraseña.", "Campos vacíos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
+
+			try
+			{
+				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+				{
+					conexion.Open();
+					string consulta = "INSERT INTO Usuarios (Usuario, Clave) VALUES (@usu, @cla)";
+					OleDbCommand comando = new OleDbCommand(consulta, conexion);
+					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
+					comando.Parameters.AddWithValue("@cla", txtContraseña.Text);
+
+					comando.ExecuteNonQuery();
+					MessageBox.Show("Usuario guardado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					CargarDatos();
+					LimpiarCampos();
+				}
+		}
+		catch (Exception ex)
+		{
+			MessageBox.Show("Error al guardar: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		}
+		}
+		void BtnActualizarClick(object sender, EventArgs e)
+		{
+			if (string.IsNullOrWhiteSpace(txtId.Text))
+			{
+				MessageBox.Show("Selecciona un usuario de la tabla para actualizar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
+
+			try
+			{
+				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+				{
+					conexion.Open();
+					string consulta = "UPDATE Usuarios SET Usuario = @usu, Clave = @cla WHERE IdUsuarios = @id";
+					OleDbCommand comando = new OleDbCommand(consulta, conexion);
+					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
+					comando.Parameters.AddWithValue("@cla", txtContraseña.Text);
+					comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtId.Text));
+
+					comando.ExecuteNonQuery();
+					MessageBox.Show("Usuario actualizado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					CargarDatos();
+					LimpiarCampos();
+				}
+			}
+		    catch (Exception ex)
+			{
+				MessageBox.Show("Error al actualizar: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		}
+		
+		void BtnEliminarClick(object sender, EventArgs e)
+		{
+			if (string.IsNullOrWhiteSpace(txtId.Text))
+			{
+				MessageBox.Show("Selecciona un usuario de la tabla para eliminar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				return;
+			}
+
+			DialogResult confirmar = MessageBox.Show("¿Estás seguro de eliminar este usuario?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+			if (confirmar == DialogResult.Yes)
+			{
+				try
+				{
+					using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+					{
+						conexion.Open();
+						string consulta = "DELETE FROM Usuarios WHERE IdUsuarios = @id";
+						OleDbCommand comando = new OleDbCommand(consulta, conexion);
+						comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtId.Text));
+
+						comando.ExecuteNonQuery();
+						MessageBox.Show("Usuario eliminado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+						CargarDatos();
+						LimpiarCampos();
+					}
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("Error al eliminar: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
+			}
+		}
+		
+		void BtnLimpiarClick(object sender, EventArgs e)
+		{
+			LimpiarCampos();
+		}
+		private void LimpiarCampos()
+		{
+			txtId.Clear();
+			txtUsuario.Clear();
+			txtContraseña.Clear();
+			txtBuscar.Clear();
+			txtNombre.Focus();
+		}
+		void BtnBuscarClick(object sender, EventArgs e)
+		{
+			try
+			{
+				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+				{
+					string consulta = "SELECT * FROM Usuarios WHERE Usuario LIKE @busqueda";
+					OleDbDataAdapter adaptador = new OleDbDataAdapter(consulta, conexion);
+					adaptador.SelectCommand.Parameters.AddWithValue("@busqueda", "%" + txtBuscar.Text + "%");
+
+					DataTable tabla = new DataTable();
+					adaptador.Fill(tabla);
+					dgvDatos.DataSource = tabla;
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error al buscar: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+		}
+		
+		void DgvDatosCellClick(object sender, DataGridViewCellEventArgs e)
+		{
+			if (e.RowIndex >= 0)
+			{
+				DataGridViewRow fila = dgvDatos.Rows[e.RowIndex];
+				txtId.Text = fila.Cells["IdUsuarios"].Value.ToString();
+				txtNombre.Text = fila.Cells["Nombre"].Value.ToString();
+				txtUsuario.Text = fila.Cells["Usuario"].Value.ToString();
+				txtContraseña.Text = fila.Cells["Clave"].Value.ToString();
+			}
+		}
+	}
+}
