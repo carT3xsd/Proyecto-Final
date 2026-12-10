@@ -190,16 +190,35 @@ namespace Programa_Final
 			}
 		}
 		
-		void DgvDatosCellClick(object sender, DataGridViewCellEventArgs e)
+		private void DgvDatosCellClick(object sender, DataGridViewCellEventArgs e)
 		{
-			if (e.RowIndex >= 0)
-			{
-				DataGridViewRow fila = dgvDatos.Rows[e.RowIndex];
-				txtId.Text = fila.Cells["IdUsuarios"].Value.ToString();
-				txtNombre.Text = fila.Cells["Nombre"].Value.ToString();
-				txtUsuario.Text = fila.Cells["Usuario"].Value.ToString();
-				txtContraseña.Text = fila.Cells["Clave"].Value.ToString();
-			}
+		    try
+		    {
+		       if (e.RowIndex >= 0)
+				{
+				    DataGridViewRow fila = dgvDatos.Rows[e.RowIndex];
+				
+				    txtId.Text = (fila.Cells[0].Value != null && fila.Cells[0].Value != DBNull.Value)
+				        ? fila.Cells[0].Value.ToString()
+				        : string.Empty;
+				
+				    txtUsuario.Text = (fila.Cells[1].Value != null && fila.Cells[1].Value != DBNull.Value)
+				        ? fila.Cells[1].Value.ToString()
+				        : string.Empty;
+				
+				    txtContraseña.Text = (fila.Cells[2].Value != null && fila.Cells[2].Value != DBNull.Value)
+				        ? fila.Cells[2].Value.ToString()
+				        : string.Empty;
+				}
+
+		    }
+		    catch (Exception ex)
+		    {
+		        MessageBox.Show("Error al seleccionar fila: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		    }
+
 		}
+		
+		
 	}
 }
