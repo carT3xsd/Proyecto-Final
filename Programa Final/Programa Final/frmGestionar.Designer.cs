@@ -41,10 +41,10 @@ namespace Programa_Final
 			this.lblUsuario = new System.Windows.Forms.Label();
 			this.lblContraseña = new System.Windows.Forms.Label();
 			this.lblBuscar = new System.Windows.Forms.Label();
-			this.txtId = new System.Windows.Forms.TextBox();
-			this.txtNombre = new System.Windows.Forms.TextBox();
+			this.txtID = new System.Windows.Forms.TextBox();
+			this.txtEspecialidad = new System.Windows.Forms.TextBox();
 			this.txtUsuario = new System.Windows.Forms.TextBox();
-			this.txtContraseña = new System.Windows.Forms.TextBox();
+			this.txtContrasena = new System.Windows.Forms.TextBox();
 			this.txtBuscar = new System.Windows.Forms.TextBox();
 			this.dgvDatos = new System.Windows.Forms.DataGridView();
 			this.btnGuardar = new System.Windows.Forms.Button();
@@ -52,6 +52,7 @@ namespace Programa_Final
 			this.btnEliminar = new System.Windows.Forms.Button();
 			this.btnLimpiar = new System.Windows.Forms.Button();
 			this.btnBuscar = new System.Windows.Forms.Button();
+			this.btnAgregar = new System.Windows.Forms.Button();
 			((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
 			this.SuspendLayout();
 			// 
@@ -68,12 +69,13 @@ namespace Programa_Final
 			// lblNombre
 			// 
 			this.lblNombre.Font = new System.Drawing.Font("Modern No. 20", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-			this.lblNombre.Location = new System.Drawing.Point(168, 23);
+			this.lblNombre.Location = new System.Drawing.Point(150, 24);
 			this.lblNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
 			this.lblNombre.Name = "lblNombre";
-			this.lblNombre.Size = new System.Drawing.Size(75, 19);
+			this.lblNombre.Size = new System.Drawing.Size(92, 19);
 			this.lblNombre.TabIndex = 1;
-			this.lblNombre.Text = "Nombre:";
+			this.lblNombre.Text = "especialidad:";
+			this.lblNombre.Click += new System.EventHandler(this.LblNombreClick);
 			// 
 			// lblUsuario
 			// 
@@ -105,24 +107,24 @@ namespace Programa_Final
 			this.lblBuscar.TabIndex = 4;
 			this.lblBuscar.Text = "Buscar:";
 			// 
-			// txtId
+			// txtID
 			// 
-			this.txtId.BackColor = System.Drawing.Color.White;
-			this.txtId.Location = new System.Drawing.Point(60, 22);
-			this.txtId.Margin = new System.Windows.Forms.Padding(2);
-			this.txtId.Name = "txtId";
-			this.txtId.ReadOnly = true;
-			this.txtId.Size = new System.Drawing.Size(76, 20);
-			this.txtId.TabIndex = 5;
+			this.txtID.BackColor = System.Drawing.Color.White;
+			this.txtID.Location = new System.Drawing.Point(60, 22);
+			this.txtID.Margin = new System.Windows.Forms.Padding(2);
+			this.txtID.Name = "txtID";
+			this.txtID.ReadOnly = true;
+			this.txtID.Size = new System.Drawing.Size(76, 20);
+			this.txtID.TabIndex = 5;
 			// 
-			// txtNombre
+			// txtEspecialidad
 			// 
-			this.txtNombre.BackColor = System.Drawing.Color.White;
-			this.txtNombre.Location = new System.Drawing.Point(236, 23);
-			this.txtNombre.Margin = new System.Windows.Forms.Padding(2);
-			this.txtNombre.Name = "txtNombre";
-			this.txtNombre.Size = new System.Drawing.Size(76, 20);
-			this.txtNombre.TabIndex = 6;
+			this.txtEspecialidad.BackColor = System.Drawing.Color.White;
+			this.txtEspecialidad.Location = new System.Drawing.Point(236, 23);
+			this.txtEspecialidad.Margin = new System.Windows.Forms.Padding(2);
+			this.txtEspecialidad.Name = "txtEspecialidad";
+			this.txtEspecialidad.Size = new System.Drawing.Size(76, 20);
+			this.txtEspecialidad.TabIndex = 6;
 			// 
 			// txtUsuario
 			// 
@@ -133,15 +135,15 @@ namespace Programa_Final
 			this.txtUsuario.Size = new System.Drawing.Size(76, 20);
 			this.txtUsuario.TabIndex = 7;
 			// 
-			// txtContraseña
+			// txtContrasena
 			// 
-			this.txtContraseña.BackColor = System.Drawing.Color.White;
-			this.txtContraseña.Location = new System.Drawing.Point(89, 70);
-			this.txtContraseña.Margin = new System.Windows.Forms.Padding(2);
-			this.txtContraseña.Name = "txtContraseña";
-			this.txtContraseña.Size = new System.Drawing.Size(88, 20);
-			this.txtContraseña.TabIndex = 8;
-			this.txtContraseña.UseSystemPasswordChar = true;
+			this.txtContrasena.BackColor = System.Drawing.Color.White;
+			this.txtContrasena.Location = new System.Drawing.Point(89, 70);
+			this.txtContrasena.Margin = new System.Windows.Forms.Padding(2);
+			this.txtContrasena.Name = "txtContrasena";
+			this.txtContrasena.Size = new System.Drawing.Size(88, 20);
+			this.txtContrasena.TabIndex = 8;
+			this.txtContrasena.UseSystemPasswordChar = true;
 			// 
 			// txtBuscar
 			// 
@@ -171,14 +173,14 @@ namespace Programa_Final
 			this.btnGuardar.Name = "btnGuardar";
 			this.btnGuardar.Size = new System.Drawing.Size(70, 30);
 			this.btnGuardar.TabIndex = 11;
-			this.btnGuardar.Text = "Guardar";
+			this.btnGuardar.Text = "guardar";
 			this.btnGuardar.UseVisualStyleBackColor = false;
 			this.btnGuardar.Click += new System.EventHandler(this.BtnGuardarClick);
 			// 
 			// btnActualizar
 			// 
 			this.btnActualizar.BackColor = System.Drawing.Color.OliveDrab;
-			this.btnActualizar.Location = new System.Drawing.Point(412, 121);
+			this.btnActualizar.Location = new System.Drawing.Point(347, 122);
 			this.btnActualizar.Margin = new System.Windows.Forms.Padding(2);
 			this.btnActualizar.Name = "btnActualizar";
 			this.btnActualizar.Size = new System.Drawing.Size(70, 31);
@@ -202,7 +204,7 @@ namespace Programa_Final
 			// btnLimpiar
 			// 
 			this.btnLimpiar.BackColor = System.Drawing.Color.OliveDrab;
-			this.btnLimpiar.Location = new System.Drawing.Point(265, 121);
+			this.btnLimpiar.Location = new System.Drawing.Point(237, 122);
 			this.btnLimpiar.Margin = new System.Windows.Forms.Padding(2);
 			this.btnLimpiar.Name = "btnLimpiar";
 			this.btnLimpiar.Size = new System.Drawing.Size(76, 30);
@@ -223,12 +225,25 @@ namespace Programa_Final
 			this.btnBuscar.UseVisualStyleBackColor = false;
 			this.btnBuscar.Click += new System.EventHandler(this.BtnBuscarClick);
 			// 
+			// btnAgregar
+			// 
+			this.btnAgregar.BackColor = System.Drawing.Color.OliveDrab;
+			this.btnAgregar.Location = new System.Drawing.Point(450, 120);
+			this.btnAgregar.Margin = new System.Windows.Forms.Padding(2);
+			this.btnAgregar.Name = "btnAgregar";
+			this.btnAgregar.Size = new System.Drawing.Size(70, 31);
+			this.btnAgregar.TabIndex = 16;
+			this.btnAgregar.Text = "agregar";
+			this.btnAgregar.UseVisualStyleBackColor = false;
+			this.btnAgregar.Click += new System.EventHandler(this.BtnAgregarClick);
+			// 
 			// frmGestionar
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.DarkKhaki;
 			this.ClientSize = new System.Drawing.Size(597, 345);
+			this.Controls.Add(this.btnAgregar);
 			this.Controls.Add(this.btnBuscar);
 			this.Controls.Add(this.btnLimpiar);
 			this.Controls.Add(this.btnEliminar);
@@ -236,10 +251,10 @@ namespace Programa_Final
 			this.Controls.Add(this.btnGuardar);
 			this.Controls.Add(this.dgvDatos);
 			this.Controls.Add(this.txtBuscar);
-			this.Controls.Add(this.txtContraseña);
+			this.Controls.Add(this.txtContrasena);
 			this.Controls.Add(this.txtUsuario);
-			this.Controls.Add(this.txtNombre);
-			this.Controls.Add(this.txtId);
+			this.Controls.Add(this.txtEspecialidad);
+			this.Controls.Add(this.txtID);
 			this.Controls.Add(this.lblBuscar);
 			this.Controls.Add(this.lblContraseña);
 			this.Controls.Add(this.lblUsuario);
@@ -253,6 +268,7 @@ namespace Programa_Final
 			this.ResumeLayout(false);
 			this.PerformLayout();
 		}
+		private System.Windows.Forms.Button btnAgregar;
 		private System.Windows.Forms.Button btnBuscar;
 		private System.Windows.Forms.Button btnLimpiar;
 		private System.Windows.Forms.Button btnEliminar;
@@ -260,10 +276,10 @@ namespace Programa_Final
 		private System.Windows.Forms.Button btnGuardar;
 		private System.Windows.Forms.DataGridView dgvDatos;
 		private System.Windows.Forms.TextBox txtBuscar;
-		private System.Windows.Forms.TextBox txtContraseña;
+		private System.Windows.Forms.TextBox txtContrasena;
 		private System.Windows.Forms.TextBox txtUsuario;
-		private System.Windows.Forms.TextBox txtNombre;
-		private System.Windows.Forms.TextBox txtId;
+		private System.Windows.Forms.TextBox txtEspecialidad;
+		private System.Windows.Forms.TextBox txtID;
 		private System.Windows.Forms.Label lblBuscar;
 		private System.Windows.Forms.Label lblContraseña;
 		private System.Windows.Forms.Label lblUsuario;

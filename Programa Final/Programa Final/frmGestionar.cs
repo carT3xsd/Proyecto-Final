@@ -66,7 +66,7 @@ namespace Programa_Final
 		
 		void BtnGuardarClick(object sender, EventArgs e)
 		{
-			if (string.IsNullOrWhiteSpace(txtUsuario.Text) || string.IsNullOrWhiteSpace(txtContraseña.Text))
+			if (string.IsNullOrWhiteSpace(txtUsuario.Text) || string.IsNullOrWhiteSpace(txtContrasena.Text))
 			{
 				MessageBox.Show("Por favor, llena los campos Usuario y Contraseña.", "Campos vacíos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
@@ -80,7 +80,7 @@ namespace Programa_Final
 					string consulta = "INSERT INTO Usuarios (Usuario, Clave) VALUES (@usu, @cla)";
 					OleDbCommand comando = new OleDbCommand(consulta, conexion);
 					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
-					comando.Parameters.AddWithValue("@cla", txtContraseña.Text);
+					comando.Parameters.AddWithValue("@cla", txtContrasena.Text);
 
 					comando.ExecuteNonQuery();
 					MessageBox.Show("Usuario guardado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -95,7 +95,7 @@ namespace Programa_Final
 		}
 		void BtnActualizarClick(object sender, EventArgs e)
 		{
-			if (string.IsNullOrWhiteSpace(txtId.Text))
+			if (string.IsNullOrWhiteSpace(txtID.Text))
 			{
 				MessageBox.Show("Selecciona un usuario de la tabla para actualizar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
@@ -109,8 +109,8 @@ namespace Programa_Final
 					string consulta = "UPDATE Usuarios SET Usuario = @usu, Clave = @cla WHERE IdUsuarios = @id";
 					OleDbCommand comando = new OleDbCommand(consulta, conexion);
 					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
-					comando.Parameters.AddWithValue("@cla", txtContraseña.Text);
-					comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtId.Text));
+					comando.Parameters.AddWithValue("@cla", txtContrasena.Text);
+					comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtID.Text));
 
 					comando.ExecuteNonQuery();
 					MessageBox.Show("Usuario actualizado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -126,7 +126,7 @@ namespace Programa_Final
 		
 		void BtnEliminarClick(object sender, EventArgs e)
 		{
-			if (string.IsNullOrWhiteSpace(txtId.Text))
+			if (string.IsNullOrWhiteSpace(txtID.Text))
 			{
 				MessageBox.Show("Selecciona un usuario de la tabla para eliminar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				return;
@@ -142,7 +142,7 @@ namespace Programa_Final
 						conexion.Open();
 						string consulta = "DELETE FROM Usuarios WHERE IdUsuarios = @id";
 						OleDbCommand comando = new OleDbCommand(consulta, conexion);
-						comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtId.Text));
+						comando.Parameters.AddWithValue("@id", Convert.ToInt32(txtID.Text));
 
 						comando.ExecuteNonQuery();
 						MessageBox.Show("Usuario eliminado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -163,11 +163,11 @@ namespace Programa_Final
 		}
 		private void LimpiarCampos()
 		{
-			txtId.Clear();
+			txtID.Clear();
 			txtUsuario.Clear();
-			txtContraseña.Clear();
+			txtContrasena.Clear();
 			txtBuscar.Clear();
-			txtNombre.Focus();
+			txtEspecialidad.Focus();
 		}
 		void BtnBuscarClick(object sender, EventArgs e)
 		{
@@ -198,7 +198,7 @@ namespace Programa_Final
 				{
 				    DataGridViewRow fila = dgvDatos.Rows[e.RowIndex];
 				
-				    txtId.Text = (fila.Cells[0].Value != null && fila.Cells[0].Value != DBNull.Value)
+				    txtID.Text = (fila.Cells[0].Value != null && fila.Cells[0].Value != DBNull.Value)
 				        ? fila.Cells[0].Value.ToString()
 				        : string.Empty;
 				
@@ -206,7 +206,7 @@ namespace Programa_Final
 				        ? fila.Cells[1].Value.ToString()
 				        : string.Empty;
 				
-				    txtContraseña.Text = (fila.Cells[2].Value != null && fila.Cells[2].Value != DBNull.Value)
+				    txtContrasena.Text = (fila.Cells[2].Value != null && fila.Cells[2].Value != DBNull.Value)
 				        ? fila.Cells[2].Value.ToString()
 				        : string.Empty;
 				}
@@ -220,5 +220,61 @@ namespace Programa_Final
 		}
 		
 		
+		
+		void LblNombreClick(object sender, EventArgs e)
+		{
+			
+		}
+		
+		void BtnAgregarClick(object sender, EventArgs e)
+		{
+		    if (string.IsNullOrWhiteSpace(txtID.Text) || 
+		        string.IsNullOrWhiteSpace(txtEspecialidad.Text) || 
+		        string.IsNullOrWhiteSpace(txtUsuario.Text) || 
+		        string.IsNullOrWhiteSpace(txtContrasena.Text))
+		    {
+		        MessageBox.Show("Por favor, llena todos los campos antes de agregar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+		        return;
+		    }
+		
+
+		    string cadenaConexion = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=TuBaseDeDatos.accdb;";
+
+		    string consulta = "INSERT INTO Alumnos (ID, Especialidad, Usuario, Contrasena) VALUES (@id, @esp, @usu, @pass)";
+		
+		    try
+		    {
+		        using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
+		        {
+		            conexion.Open();
+		            using (OleDbCommand comando = new OleDbCommand(consulta, conexion))
+		            {
+
+		                comando.Parameters.AddWithValue("@id", txtID.Text);
+		                comando.Parameters.AddWithValue("@esp", txtEspecialidad.Text);
+		                comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
+		                comando.Parameters.AddWithValue("@pass", txtContrasena.Text);
+		
+		     
+		                comando.ExecuteNonQuery();
+		            }
+		        }
+		
+		        MessageBox.Show("Alumno agregado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		
+		        txtID.Clear();
+		        txtEspecialidad.Clear();
+		        txtUsuario.Clear();
+		        txtContrasena.Clear();
+		        
+		     
+		    }
+		    catch (Exception ex)
+		    {
+		        MessageBox.Show("Error al guardar en la base de datos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+		    }
+
+
+		}
 	}
 }
