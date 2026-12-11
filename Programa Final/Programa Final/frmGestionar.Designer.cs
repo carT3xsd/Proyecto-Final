@@ -54,13 +54,15 @@ namespace Programa_Final
 			this.btnLimpiar = new System.Windows.Forms.Button();
 			this.btnBuscar = new System.Windows.Forms.Button();
 			this.btnAgregar = new System.Windows.Forms.Button();
+			this.label1 = new System.Windows.Forms.Label();
+			this.txtMatricula = new System.Windows.Forms.TextBox();
 			((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// lblId
 			// 
 			this.lblId.Font = new System.Drawing.Font("Modern No. 20", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-			this.lblId.Location = new System.Drawing.Point(22, 27);
+			this.lblId.Location = new System.Drawing.Point(22, 43);
 			this.lblId.Name = "lblId";
 			this.lblId.Size = new System.Drawing.Size(100, 23);
 			this.lblId.TabIndex = 0;
@@ -76,7 +78,6 @@ namespace Programa_Final
 			this.lblNombre.TabIndex = 1;
 			this.lblNombre.Text = "Especialidad :";
 			this.lblNombre.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-			this.lblNombre.Click += new System.EventHandler(this.LblNombreClick);
 			// 
 			// lblUsuario
 			// 
@@ -111,11 +112,11 @@ namespace Programa_Final
 			// txtID
 			// 
 			this.txtID.BackColor = System.Drawing.Color.White;
-			this.txtID.Location = new System.Drawing.Point(141, 27);
+			this.txtID.Location = new System.Drawing.Point(141, 43);
 			this.txtID.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.txtID.Name = "txtID";
 			this.txtID.ReadOnly = true;
-			this.txtID.Size = new System.Drawing.Size(100, 22);
+			this.txtID.Size = new System.Drawing.Size(183, 22);
 			this.txtID.TabIndex = 5;
 			// 
 			// txtEspecialidad
@@ -142,9 +143,8 @@ namespace Programa_Final
 			this.txtContrasena.Location = new System.Drawing.Point(141, 163);
 			this.txtContrasena.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.txtContrasena.Name = "txtContrasena";
-			this.txtContrasena.Size = new System.Drawing.Size(116, 22);
+			this.txtContrasena.Size = new System.Drawing.Size(183, 22);
 			this.txtContrasena.TabIndex = 8;
-			this.txtContrasena.UseSystemPasswordChar = true;
 			// 
 			// txtBuscar
 			// 
@@ -166,18 +166,19 @@ namespace Programa_Final
 			this.dgvDatos.Size = new System.Drawing.Size(812, 222);
 			this.dgvDatos.TabIndex = 10;
 			this.dgvDatos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvDatosCellClick);
+			//this.dgvDatos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvDatosCellContentClick);
 			// 
 			// btnGuardar
 			// 
 			this.btnGuardar.BackColor = System.Drawing.Color.OliveDrab;
 			this.btnGuardar.Image = ((System.Drawing.Image)(resources.GetObject("btnGuardar.Image")));
 			this.btnGuardar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnGuardar.Location = new System.Drawing.Point(635, 156);
+			this.btnGuardar.Location = new System.Drawing.Point(620, 163);
 			this.btnGuardar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.btnGuardar.Name = "btnGuardar";
 			this.btnGuardar.Size = new System.Drawing.Size(199, 65);
 			this.btnGuardar.TabIndex = 11;
-			this.btnGuardar.Text = "Guardar nuevos datos";
+			this.btnGuardar.Text = "Guardar nuevo registro";
 			this.btnGuardar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.btnGuardar.UseVisualStyleBackColor = false;
 			this.btnGuardar.Click += new System.EventHandler(this.BtnGuardarClick);
@@ -187,7 +188,7 @@ namespace Programa_Final
 			this.btnActualizar.BackColor = System.Drawing.Color.OliveDrab;
 			this.btnActualizar.Image = ((System.Drawing.Image)(resources.GetObject("btnActualizar.Image")));
 			this.btnActualizar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnActualizar.Location = new System.Drawing.Point(212, 225);
+			this.btnActualizar.Location = new System.Drawing.Point(211, 251);
 			this.btnActualizar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.btnActualizar.Name = "btnActualizar";
 			this.btnActualizar.Size = new System.Drawing.Size(154, 65);
@@ -203,7 +204,7 @@ namespace Programa_Final
 			this.btnEliminar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
 			this.btnEliminar.Image = ((System.Drawing.Image)(resources.GetObject("btnEliminar.Image")));
 			this.btnEliminar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnEliminar.Location = new System.Drawing.Point(32, 225);
+			this.btnEliminar.Location = new System.Drawing.Point(31, 251);
 			this.btnEliminar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.btnEliminar.Name = "btnEliminar";
 			this.btnEliminar.Size = new System.Drawing.Size(161, 65);
@@ -218,7 +219,7 @@ namespace Programa_Final
 			this.btnLimpiar.BackColor = System.Drawing.Color.OliveDrab;
 			this.btnLimpiar.Image = ((System.Drawing.Image)(resources.GetObject("btnLimpiar.Image")));
 			this.btnLimpiar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnLimpiar.Location = new System.Drawing.Point(386, 225);
+			this.btnLimpiar.Location = new System.Drawing.Point(385, 251);
 			this.btnLimpiar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.btnLimpiar.Name = "btnLimpiar";
 			this.btnLimpiar.Size = new System.Drawing.Size(153, 65);
@@ -245,15 +246,35 @@ namespace Programa_Final
 			this.btnAgregar.BackColor = System.Drawing.Color.OliveDrab;
 			this.btnAgregar.Image = ((System.Drawing.Image)(resources.GetObject("btnAgregar.Image")));
 			this.btnAgregar.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			this.btnAgregar.Location = new System.Drawing.Point(635, 225);
+			this.btnAgregar.Location = new System.Drawing.Point(555, 251);
 			this.btnAgregar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
 			this.btnAgregar.Name = "btnAgregar";
-			this.btnAgregar.Size = new System.Drawing.Size(199, 65);
+			this.btnAgregar.Size = new System.Drawing.Size(114, 65);
 			this.btnAgregar.TabIndex = 16;
-			this.btnAgregar.Text = "Agregar nuevo registro";
+			this.btnAgregar.Text = "Agregar ";
 			this.btnAgregar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 			this.btnAgregar.UseVisualStyleBackColor = false;
 			this.btnAgregar.Click += new System.EventHandler(this.BtnAgregarClick);
+			// 
+			// label1
+			// 
+			this.label1.Font = new System.Drawing.Font("Modern No. 20", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+			this.label1.Location = new System.Drawing.Point(12, 207);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(110, 23);
+			this.label1.TabIndex = 17;
+			this.label1.Text = "Matricula :";
+			this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+			// 
+			// txtMatricula
+			// 
+			this.txtMatricula.BackColor = System.Drawing.Color.White;
+			this.txtMatricula.Location = new System.Drawing.Point(141, 207);
+			this.txtMatricula.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+			this.txtMatricula.Name = "txtMatricula";
+			this.txtMatricula.Size = new System.Drawing.Size(183, 22);
+			this.txtMatricula.TabIndex = 18;
+			this.txtMatricula.UseSystemPasswordChar = true;
 			// 
 			// frmGestionar
 			// 
@@ -261,6 +282,8 @@ namespace Programa_Final
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.DarkKhaki;
 			this.ClientSize = new System.Drawing.Size(889, 579);
+			this.Controls.Add(this.txtMatricula);
+			this.Controls.Add(this.label1);
 			this.Controls.Add(this.btnAgregar);
 			this.Controls.Add(this.btnBuscar);
 			this.Controls.Add(this.btnLimpiar);
@@ -286,6 +309,8 @@ namespace Programa_Final
 			this.ResumeLayout(false);
 			this.PerformLayout();
 		}
+		private System.Windows.Forms.TextBox txtMatricula;
+		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.Button btnAgregar;
 		private System.Windows.Forms.Button btnBuscar;
 		private System.Windows.Forms.Button btnLimpiar;

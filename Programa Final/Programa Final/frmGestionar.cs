@@ -77,10 +77,12 @@ namespace Programa_Final
 				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
 				{
 					conexion.Open();
-					string consulta = "INSERT INTO Usuarios (Usuario, Clave) VALUES (@usu, @cla)";
+					string consulta = "INSERT INTO Usuarios (Usuario, Clave, [Especialidad y Grado], Matricula) VALUES (@usu, @cla, @esp, @mat)";
 					OleDbCommand comando = new OleDbCommand(consulta, conexion);
 					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
 					comando.Parameters.AddWithValue("@cla", txtContrasena.Text);
+					comando.Parameters.AddWithValue("@esp", txtEspecialidad.Text);
+					comando.Parameters.AddWithValue("@mat", txtMatricula.Text);
 
 					comando.ExecuteNonQuery();
 					MessageBox.Show("Usuario guardado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -106,7 +108,7 @@ namespace Programa_Final
 				using (OleDbConnection conexion = new OleDbConnection(cadenaConexion))
 				{
 					conexion.Open();
-					string consulta = "UPDATE Usuarios SET Usuario = @usu, Clave = @cla WHERE IdUsuarios = @id";
+					string consulta = "INSERT INTO Usuarios (Usuario, Clave, [Especialidad y Grado], Matricula) VALUES (@usu, @cla, @esp, @mat)";
 					OleDbCommand comando = new OleDbCommand(consulta, conexion);
 					comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
 					comando.Parameters.AddWithValue("@cla", txtContrasena.Text);
@@ -167,7 +169,10 @@ namespace Programa_Final
 			txtUsuario.Clear();
 			txtContrasena.Clear();
 			txtBuscar.Clear();
-			txtEspecialidad.Focus();
+			txtEspecialidad.Clear();
+			txtMatricula.Clear();
+			
+			MessageBox.Show("Campos limpiados exitosamente.", "Limpiar campos", MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 		void BtnBuscarClick(object sender, EventArgs e)
 		{
@@ -209,6 +214,7 @@ namespace Programa_Final
 				    txtContrasena.Text = (fila.Cells[2].Value != null && fila.Cells[2].Value != DBNull.Value)
 				        ? fila.Cells[2].Value.ToString()
 				        : string.Empty;
+				    
 				}
 
 		    }
@@ -219,19 +225,13 @@ namespace Programa_Final
 
 		}
 		
-		
-		
-		void LblNombreClick(object sender, EventArgs e)
-		{
-			
-		}
-		
 		void BtnAgregarClick(object sender, EventArgs e)
 		{
 		    if (string.IsNullOrWhiteSpace(txtID.Text) || 
 		        string.IsNullOrWhiteSpace(txtEspecialidad.Text) || 
 		        string.IsNullOrWhiteSpace(txtUsuario.Text) || 
-		        string.IsNullOrWhiteSpace(txtContrasena.Text))
+		        string.IsNullOrWhiteSpace(txtContrasena.Text) ||
+		        string.IsNullOrWhiteSpace(txtMatricula.Text))
 		    {
 		        MessageBox.Show("Por favor, llena todos los campos antes de agregar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		        return;
@@ -240,7 +240,7 @@ namespace Programa_Final
 
 		    string cadenaConexion = @"Provider=Microsoft.ACE.OLEDB.12.0;Data Source=TuBaseDeDatos.accdb;";
 
-		    string consulta = "INSERT INTO Alumnos (ID, Especialidad, Usuario, Contrasena) VALUES (@id, @esp, @usu, @pass)";
+		    string consulta = "INSERT INTO Alumnos (ID, Especialidad, Usuario, Contrasena, Matricula) VALUES (@id, @esp, @usu, @pass, @matr)";
 		
 		    try
 		    {
@@ -254,6 +254,7 @@ namespace Programa_Final
 		                comando.Parameters.AddWithValue("@esp", txtEspecialidad.Text);
 		                comando.Parameters.AddWithValue("@usu", txtUsuario.Text);
 		                comando.Parameters.AddWithValue("@pass", txtContrasena.Text);
+		                comando.Parameters.AddWithValue("@matr", txtMatricula.Text);
 		
 		     
 		                comando.ExecuteNonQuery();
@@ -266,6 +267,7 @@ namespace Programa_Final
 		        txtEspecialidad.Clear();
 		        txtUsuario.Clear();
 		        txtContrasena.Clear();
+		        txtMatricula.Clear();
 		        
 		     
 		    }
@@ -273,8 +275,6 @@ namespace Programa_Final
 		    {
 		        MessageBox.Show("Error al guardar en la base de datos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		    }
-
-
 		}
 	}
 }
